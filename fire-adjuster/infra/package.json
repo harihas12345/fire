@@ -1,0 +1,22 @@
+{
+    "name": "fire-adjuster-infra",
+    "version": "1.0.0",
+    "bin": {
+        "infra": "bin/app.js"
+    },
+    "scripts": {
+        "build": "tsc",
+        "cdk": "cdk",
+        "seed": "node lambda/seed.js"
+    },
+    "dependencies": {
+        "aws-cdk-lib": "^2.170.0",
+        "constructs": "^10.4.2",
+        "@aws-sdk/client-dynamodb": "^3.700.0",
+        "@aws-sdk/lib-dynamodb": "^3.700.0"
+    },
+    "devDependencies": {
+        "aws-cdk": "^2.170.0",
+        "typescript": "^5.7.0"
+    }
+}

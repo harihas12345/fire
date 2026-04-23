@@ -1,0 +1,255 @@
+.dashboard-page {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 24px 80px;
+}
+
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 32px;
+}
+
+.dashboard-header h2 {
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+
+.dashboard-subtitle {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin-top: 4px;
+}
+
+/* ---- Empty State ---- */
+.empty-state {
+    text-align: center;
+    padding: 80px 40px;
+}
+
+.empty-icon {
+    font-size: 3rem;
+    margin-bottom: 16px;
+}
+
+.empty-state h3 {
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.empty-state p {
+    color: var(--text-secondary);
+    margin-bottom: 24px;
+    max-width: 400px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* ---- Claims List ---- */
+.claims-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.claim-card {
+    overflow: hidden;
+    transition: var(--transition);
+}
+
+.claim-card:hover {
+    background: var(--bg-card-hover);
+}
+
+.claim-card-top {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 20px 24px;
+    cursor: pointer;
+}
+
+.claim-id-section {
+    min-width: 120px;
+}
+
+.claim-id {
+    display: block;
+    font-weight: 700;
+    font-size: 0.95rem;
+    font-family: 'Courier New', monospace;
+}
+
+.claim-date {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+}
+
+.claim-location {
+    flex: 1;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+.claim-status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border-radius: 99px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    border: 1px solid;
+    white-space: nowrap;
+}
+
+.expand-arrow {
+    font-size: 1.2rem;
+    color: var(--text-muted);
+    transition: transform 0.2s;
+}
+
+.expand-arrow.open {
+    transform: rotate(180deg);
+}
+
+/* ---- Claim Details ---- */
+.claim-details {
+    padding: 0 24px 24px;
+    border-top: 1px solid var(--glass-border);
+    animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.detail-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px;
+    padding: 20px 0;
+}
+
+.detail-label {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 4px;
+}
+
+.detail-value {
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+/* ---- Timeline ---- */
+.status-timeline {
+    padding-top: 16px;
+    border-top: 1px solid var(--glass-border);
+}
+
+.status-timeline h4 {
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 16px;
+}
+
+.timeline {
+    display: flex;
+    gap: 0;
+}
+
+.timeline-step {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    text-align: center;
+}
+
+.timeline-step::before {
+    content: '';
+    position: absolute;
+    top: 8px;
+    left: -50%;
+    right: 50%;
+    height: 2px;
+    background: var(--glass-border);
+}
+
+.timeline-step:first-child::before {
+    display: none;
+}
+
+.timeline-step.complete::before {
+    background: var(--success);
+}
+
+.timeline-dot {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--glass);
+    border: 2px solid var(--glass-border);
+    position: relative;
+    z-index: 1;
+    margin-bottom: 8px;
+    transition: var(--transition);
+}
+
+.timeline-step.current .timeline-dot {
+    box-shadow: 0 0 12px rgba(255, 107, 53, 0.4);
+    animation: pulse 2s ease-in-out infinite;
+}
+
+.timeline-label {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.timeline-step.complete .timeline-label,
+.timeline-step.current .timeline-label {
+    color: var(--text-primary);
+}
+
+@media (max-width: 640px) {
+    .claim-card-top {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .claim-location {
+        width: 100%;
+        order: 3;
+    }
+
+    .timeline {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .timeline-step {
+        flex-direction: row;
+        text-align: left;
+        gap: 12px;
+    }
+
+    .timeline-step::before {
+        display: none;
+    }
+}
